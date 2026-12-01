@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16254a">
+  <link rel="icon" href="assets/logoyaa.svg" type="image/svg+xml">
+  <title>AUSORA — Pemohon</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/calendar.css">
+  <link rel="stylesheet" href="css/client.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="client.html" aria-label="AUSORA beranda">
+        <img class="brand-mark" src="assets/logoyaa.svg" width="45" height="45" alt="" aria-hidden="true">
+        <span class="brand-name">AUSORA</span>
+        <span class="mode-tag">Pemohon (Guru)</span>
+      </a>
+      <div class="topbar-right">
+        <div class="usermenu" id="userMenu">
+          <button type="button" class="usermenu-trigger" id="userMenuBtn" aria-haspopup="menu" aria-expanded="false"
+            aria-controls="userMenuList" aria-label="Menu akun">
+            <span class="avatar" id="avatar" aria-hidden="true"></span>
+            <span class="u-text"><strong id="userName"></strong><small id="userRole"></small></span>
+            <svg class="usermenu-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="usermenu-list" id="userMenuList" role="menu" aria-label="Akun" hidden>
+            <div class="usermenu-head" aria-hidden="true"><strong data-um-name></strong><small data-um-role></small></div>
+            <button type="button" class="usermenu-item" role="menuitem" id="profileBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+              Profil
+            </button>
+            <button type="button" class="usermenu-item" role="menuitem" id="passBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+              Kata sandi
+            </button>
+            <div class="usermenu-sep" role="separator"></div>
+            <button type="button" class="usermenu-item danger" role="menuitem" id="logoutBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /></svg>
+              Keluar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <nav class="tabs" aria-label="Menu pemohon">
+      <button type="button" data-tab="jadwal">Jadwal</button>
+      <button type="button" data-tab="pinjam">Ajukan Peminjaman</button>
+      <button type="button" data-tab="riwayat">Riwayat Saya <span class="count" id="histCount" hidden></span></button>
+      <button type="button" data-tab="notif">Notifikasi <span class="count" id="notifCount" hidden></span></button>
+      <button type="button" data-tab="email">Kotak Email <span class="count" id="mailCount" hidden></span></button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- JADWAL -->
+    <section id="tab-jadwal" hidden>
+      <div class="page-head">
+        <h1>Jadwal ruangan</h1>
+        <p>Kalender ketersediaan aula. Klik tanggal untuk melihat jadwal Aula.</p>
+      </div>
+      <div class="jadwal-layout">
+        <div class="card pad" id="calRoot"></div>
+        <div class="card pad">
+          <div id="schedRoot"></div>
+          <div class="sched-actions"><button type="button" class="btn primary" id="pickDate">Ajukan peminjaman di
+              tanggal ini</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FORM PEMINJAMAN -->
+    <section id="tab-pinjam" hidden>
+      <div class="page-head">
+        <h1>Ajukan peminjaman aula</h1>
+        <p>Isi formulir di bawah. Permohonan diperiksa TU, lalu diputuskan Kepala Unit. Statusnya dikirim lewat
+          notifikasi dan email.</p>
+      </div>
+
+      <div class="form-layout" id="formArea">
+        <form id="bookForm" class="card pad" novalidate>
+          <h2 class="form-title">Formulir Peminjaman Aula</h2>
+
+          <fieldset class="applicant">
+            <legend>Data pemohon <span class="lock-tag" title="Mengikuti data akun">&#128274; otomatis dari akun</span>
+            </legend>
+            <div class="field"><label for="fNama">Nama Lengkap</label><input id="fNama" class="locked" readonly
+                tabindex="-1"></div>
+            <div class="field"><label for="fUnit">Unit</label><input id="fUnit" class="locked" readonly tabindex="-1"></div>
+            <small class="hint">Nama dan unit mengikuti data akunmu dan tidak dapat diubah saat peminjaman.</small>
+          </fieldset>
+
+          <div class="field"><label for="fStartDate">Hari / Tanggal Peminjaman</label><input id="fStartDate" type="date"
+              required></div>
+          <input id="fEndDate" type="date" hidden tabindex="-1" aria-hidden="true">
+          <div class="grid-2">
+            <div class="field"><label for="fStartTime">Jam Mulai</label><select id="fStartTime" required></select></div>
+            <div class="field"><label for="fEndTime">Jam Selesai</label><select id="fEndTime" required></select></div>
+          </div>
+          <p class="hint tight">Jam operasional 07.00 – 21.00. Peminjaman untuk satu hari; untuk beberapa hari, ajukan permohonan terpisah per hari.</p>
+
+          <fieldset class="field">
+            <legend>Ruangan</legend>
+            <div class="room-pick" id="roomPick"></div>
+          </fieldset>
+
+          <div class="field slider-field">
+            <div class="slider-top">
+              <label for="fPeserta">Kapasitas / jumlah peserta</label>
+              <output id="pesertaOut" for="fPeserta" class="slider-out">50 orang</output>
+            </div>
+            <input id="fPeserta" type="range" min="5" max="150" step="5" value="50" class="slider">
+            <div class="slider-scale"><span id="sliderMin">5</span><span id="sliderMid"></span><span
+                id="sliderMax">150</span></div>
+            <div class="meter" aria-hidden="true"><i id="meterFill"></i></div>
+            <small class="hint" id="meterText"></small>
+          </div>
+
+          <div class="field"><label for="fKegiatan">Nama kegiatan <span class="req-mark"
+                aria-hidden="true">*</span><span class="sr-only">(wajib diisi)</span></label><input id="fKegiatan"
+              placeholder="Contoh: Seminar Nasional" maxlength="80" required></div>
+
+          <div class="field"><label for="fDoc">Dokumen pendukung <span class="opt-tag">opsional</span></label>
+            <input id="fDoc" type="file" accept=".pdf,.jpg,.jpeg,.png">
+            <small class="hint">PDF, JPG, atau PNG — maksimal 1 MB. Contoh: surat permohonan.</small>
+          </div>
+
+          <label class="check"><input type="checkbox" id="fAgree"><span>*Saya menyetujui <button type="button"
+                class="link" id="termsBtn">ketentuan peminjaman</button></span></label>
+
+          <div class="form-error" id="formError" role="alert" hidden></div>
+
+          <div class="form-actions">
+            <button type="button" class="btn ghost" id="resetBtn">Reset</button>
+            <button type="submit" class="btn primary">Kirim pengajuan</button>
+          </div>
+        </form>
+
+        <aside class="card pad avail" aria-live="polite">
+          <h3>Ketersediaan</h3>
+          <p class="hint" id="availHead"></p>
+          <ul id="availList" class="avail-list"></ul>
+          <div id="slotSaran"></div>
+        </aside>
+      </div>
+
+      <!-- Terima kasih -->
+      <div class="card pad thanks" id="thanks" hidden>
+        <div class="thanks-icon" aria-hidden="true">✓</div>
+        <h2>TERIMA KASIH!</h2>
+        <div class="status-pill">Status : <strong>Menunggu</strong></div>
+        <p class="note">*Periksa email anda secara berkala</p>
+        <dl class="summary" id="thanksSummary"></dl>
+        <div class="form-actions center">
+          
+          <button type="button" class="btn ghost" id="againBtn">Pinjam lagi</button>
+          <button type="button" class="btn ghost" id="toHistory">Lihat riwayat</button>
+        </div>
+        <p class="hint">Salinan konfirmasi juga tersimpan di tab <strong>Kotak Email</strong>.</p>
+      </div>
+    </section>
+
+    <!-- RIWAYAT -->
+    <section id="tab-riwayat" hidden>
+      <div class="page-head">
+        <h1>Riwayat &amp; status permohonan</h1>
+        <p>Status diperbarui otomatis saat TU meneruskan dan Kepala Unit memutuskan.</p>
+      </div>
+      <div id="histList" class="hist-list"></div>
+    </section>
+
+    <!-- NOTIFIKASI -->
+    <section id="tab-notif" hidden>
+      <div class="page-head">
+        <h1>Notifikasi</h1>
+        <p>Pemberitahuan perubahan status permohonanmu.</p>
+      </div>
+      <div id="notifList" class="notif-list"></div>
+    </section>
+
+    <!-- EMAIL -->
+    <section id="tab-email" hidden>
+      <div class="page-head">
+        <h1>Kotak email</h1>
+        <p>Simulasi email notifikasi untuk <strong id="mailAddr"></strong>.</p>
+      </div>
+      <div id="mailList" class="mail-list"></div>
+    </section>
+  </main>
+
+  <script src="js/usermenu.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/algoritma.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notify.js"></script>
+  <script src="js/flow.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/schedule.js"></script>
+  <script src="js/client.js"></script>
+  <script src="js/idle.js"></script>
+</body>
+
+</html>

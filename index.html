@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16254a">
+  <link rel="icon" href="assets/logoyaa.svg" type="image/svg+xml">
+  <title>AUSORA — Sistem Peminjaman Aula Sekolah</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/login.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/chibi.css">
+</head>
+
+<body class="login-body">
+  <main class="login-shell">
+    <section class="login-hero">
+      <div class="brand">
+        <img class="brand-mark" src="assets/logoyaa.svg" width="100" height="100" alt="" aria-hidden="true">
+        <span class="brand-name">AUSORA</span>
+      </div>
+      <h1>Pinjam aula sekolah dengan mudah!</h1>
+      <p class="hero-sub">Sistem Peminjaman Aula Sekolah — ajukan, pantau, dan batalkan peminjaman dari perangkat apa
+        pun.</p>
+      <ul class="hero-points">
+        <li>Lihat kalender ketersediaan aula langsung dari HP</li>
+        <li>Ajukan peminjaman, TU memeriksa, Kepala Unit memutuskan</li>
+        <li>Status terkirim lewat notifikasi dan email</li>
+      </ul>
+    </section>
+
+    <section class="login-card card" aria-label="Masuk atau daftar">
+      <div class="tim" aria-hidden="true">
+        <span><img class="melek" src="assets/chibi/chibi2.png" alt=""></span>
+        <span><img class="melek" src="assets/chibi/chibi1.png" alt=""></span>
+        <span><img class="melek" src="assets/chibi/chibi4.png" alt=""></span>
+        <span><img class="melek" src="assets/chibi/chibi3.png" alt=""></span>
+      </div>
+      
+      <div class="seg" role="tablist">
+        <button type="button" role="tab" id="tabLogin" class="seg-btn active" aria-selected="true"
+          aria-controls="loginForm">Masuk</button>
+        <button type="button" role="tab" id="tabRegister" class="seg-btn" aria-selected="false"
+          aria-controls="registerForm">Daftar</button>
+      </div>
+
+      <form id="loginForm" novalidate>
+        <div class="field">
+          <label for="lUser">Email</label>
+          <input id="lUser" name="email" type="email" autocomplete="username" autocapitalize="none" required>
+        </div>
+        <div class="field">
+          <label for="lPass">Kata Sandi</label>
+          <input id="lPass" name="password" type="password" autocomplete="current-password" required>
+        </div>
+        <div class="form-error" id="loginError" role="alert" hidden></div>
+        <button type="submit" class="btn primary block">Masuk</button>
+        <p class="aside-link"><button type="button" class="link" id="forgotBtn">Lupa Kata Sandi?</button></p>
+      </form>
+
+      <form id="registerForm" novalidate hidden>
+        <p class="hint tight">Pendaftaran untuk pemohon (guru). Akun TU dan Kepala Unit disiapkan oleh sistem.</p>
+        <div class="field"><label for="rName">Nama lengkap</label><input id="rName" name="name" autocomplete="name"
+            required></div>
+        <div class="field"><label for="rUnit">Unit</label><select id="rUnit" name="unit" required>
+            <option value="">Pilih unit…</option>
+          </select></div>
+        <div class="field"><label for="rEmail">Email</label><input id="rEmail" name="email" type="email"
+            autocomplete="email" required></div>
+        <div class="grid-2">
+          <div class="field"><label for="rPass">Kata Sandi</label><input id="rPass" name="password" type="password"
+              autocomplete="new-password" required></div>
+          <div class="field"><label for="rPass2">Ulangi Kata Sandi</label><input id="rPass2" name="password2"
+              type="password" autocomplete="new-password" required></div>
+        </div>
+        <div class="form-error" id="registerError" role="alert" hidden></div>
+        <button type="submit" class="btn primary block">Daftar &amp; masuk</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/login.js"></script>
+  <script src="js/chibi.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#16254a">
+  <link rel="icon" href="assets/logoyaa.svg" type="image/svg+xml">
+  <title>AUSORA — Admin</title>
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/calendar.css">
+  <link rel="stylesheet" href="css/admin.css">
+  <link rel="stylesheet" href="css/motion.css">
+</head>
+
+<body>
+  <header class="topbar">
+    <div class="topbar-in">
+      <a class="brand" href="admin.html" aria-label="AUSORA beranda admin">
+        <img class="brand-mark" src="assets/logoyaa.svg" width="45" height="45" alt="" aria-hidden="true">
+        <span class="brand-name">AUSORA</span>
+        <span class="mode-tag admin" id="roleTag">Admin</span>
+      </a>
+      <div class="topbar-right">
+        <div class="usermenu" id="userMenu">
+          <button type="button" class="usermenu-trigger" id="userMenuBtn" aria-haspopup="menu" aria-expanded="false"
+            aria-controls="userMenuList" aria-label="Menu akun">
+            <span class="avatar" id="avatar" aria-hidden="true"></span>
+            <span class="u-text"><strong id="userName"></strong><small id="userRole"></small></span>
+            <svg class="usermenu-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </button>
+          <div class="usermenu-list" id="userMenuList" role="menu" aria-label="Akun" hidden>
+            <div class="usermenu-head" aria-hidden="true"><strong data-um-name></strong><small data-um-role></small></div>
+            <button type="button" class="usermenu-item" role="menuitem" id="profileBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></svg>
+              Profil
+            </button>
+            <button type="button" class="usermenu-item" role="menuitem" id="passBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+              Kata sandi
+            </button>
+            <div class="usermenu-sep" role="separator"></div>
+            <button type="button" class="usermenu-item danger" role="menuitem" id="logoutBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /><path d="m16 17 5-5-5-5" /><path d="M21 12H9" /></svg>
+              Keluar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- Menu tampil sesuai jenis admin: data-roles = tu / kepala -->
+    <nav class="tabs" aria-label="Menu admin">
+      <button type="button" data-tab="ringkasan" data-roles="tu kepala">Ringkasan</button>
+      <button type="button" data-tab="permohonan" data-roles="tu kepala"><span id="permLabel">Permohonan</span> <span
+          class="count" id="pendCount" hidden></span></button>
+      <button type="button" data-tab="jadwal" data-roles="tu kepala">Jadwal</button>
+      <button type="button" data-tab="aula" data-roles="tu">Data Aula</button>
+      <button type="button" data-tab="pengguna" data-roles="tu">Akun Pengguna</button>
+      <button type="button" data-tab="rekap" data-roles="kepala">Rekap</button>
+      <button type="button" data-tab="notif" data-roles="tu kepala">Notifikasi <span class="count" id="notifCount"
+          hidden></span></button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="tab-ringkasan" hidden>
+      <div class="page-head">
+        <h1>Ringkasan</h1>
+        <p id="sumSub"></p>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="two-col">
+        <div class="card pad">
+          <h3 id="quickTitle"></h3>
+          <div id="quickList"></div>
+        </div>
+        <div class="card pad">
+          <h3>Jadwal terdekat</h3>
+          <div id="upcoming"></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-permohonan" hidden>
+      <div class="page-head">
+        <h1 id="permTitle"></h1>
+        <p id="permSub"></p>
+      </div>
+      <div class="toolbar">
+        <div class="chips" id="filterChips" role="group" aria-label="Filter status"></div>
+        <input type="search" id="searchBox" placeholder="Cari nama, kode, kegiatan…" aria-label="Cari permohonan">
+      </div>
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table class="table" id="reqTable">
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Pemohon</th>
+                <th>Tanggal</th>
+                <th>Waktu</th>
+                <th>Ruangan</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="reqBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-jadwal" hidden>
+      <div class="page-head">
+        <h1>Kalender &amp; jadwal aula</h1>
+        <p>Kalender ketersediaan yang sama dengan yang dilihat pemohon, lengkap dengan nama pemohon.</p>
+      </div>
+      <div class="jadwal-layout">
+        <div class="card pad" id="calRoot"></div>
+        <div class="card pad" id="schedRoot"></div>
+      </div>
+    </section>
+
+    <section id="tab-aula" hidden>
+      <div class="page-head">
+        <h1>Data aula</h1>
+        <p>Ubah nama, kapasitas maksimum (slider), dan jumlah kursi tiap aula. Perubahan langsung memengaruhi formulir
+          pemohon.</p>
+      </div>
+            <div class="toolbar"><button type="button" class="btn primary" id="addRoomBtn">+ Tambah aula</button></div>
+      <div class="cap-grid" id="capGrid"></div>
+    </section>
+
+    <section id="tab-pengguna" hidden>
+      <div class="page-head">
+        <h1>Akun pengguna</h1>
+        <p>Tambah, ubah, atau nonaktifkan akun pemohon. Akun TU dan Kepala Unit dibuat saat penyiapan sistem.</p>
+      </div>
+      <div class="toolbar"><button type="button" class="btn primary" id="addUserBtn">+ Tambah akun pemohon</button>
+      </div>
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Email</th>
+                <th>Peran / Unit</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="userBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-rekap" hidden>
+      <div class="page-head">
+        <h1>Rekap peminjaman</h1>
+        <p>Rekap permohonan berdasarkan periode (tanggal peminjaman) dan unit.</p>
+      </div>
+      <div class="card pad rekap-filter">
+        <div class="field"><label for="rFrom">Dari tanggal</label><input id="rFrom" type="date"></div>
+        <div class="field"><label for="rTo">Sampai tanggal</label><input id="rTo" type="date"></div>
+        <div class="field"><label for="rUnitSel">Unit</label><select id="rUnitSel"></select></div>
+        <button type="button" class="btn ghost" id="csvBtn">Unduh CSV</button>
+      </div>
+      <div class="stats" id="rekapStats"></div>
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Unit</th>
+                <th>Total</th>
+                <th>Disetujui</th>
+                <th>Ditolak</th>
+                <th>Dibatalkan</th>
+                <th>Diproses</th>
+              </tr>
+            </thead>
+            <tbody id="rekapUnit"></tbody>
+          </table>
+        </div>
+      </div>
+      <h3 class="sub-h">Daftar permohonan pada periode</h3>
+      <div class="card table-card">
+        <div class="table-wrap">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Kode</th>
+                <th>Pemohon</th>
+                <th>Unit</th>
+                <th>Tanggal</th>
+                <th>Ruangan</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="rekapBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-notif" hidden>
+      <div class="page-head">
+        <h1>Notifikasi</h1>
+        <p>Pemberitahuan permohonan baru, diteruskan, dan dibatalkan.</p>
+      </div>
+      <div id="notifList" class="notif-list"></div>
+    </section>
+  </main>
+
+  <script src="js/usermenu.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/notify.js"></script>
+  <script src="js/flow.js"></script>
+  <script src="js/account.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/schedule.js"></script>
+  <script src="js/algoritma.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+
+</html>

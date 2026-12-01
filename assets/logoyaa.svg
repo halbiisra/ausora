@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <defs>
+    <linearGradient id="cloudGrad1" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#89D4F5" stop-opacity="0.82" />
+      <stop offset="50%" stop-color="#9A8CE8" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#6FE3D1" stop-opacity="0.82" />
+    </linearGradient>
+    <linearGradient id="cloudGrad2" x1="15%" y1="5%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#B8E8FC" stop-opacity="0.85" />
+      <stop offset="45%" stop-color="#64C5EB" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#B098F0" stop-opacity="0.8" />
+    </linearGradient>
+    <linearGradient id="cloudGrad3" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#4A90D9" stop-opacity="0.78" />
+      <stop offset="55%" stop-color="#7EE8FA" stop-opacity="0.82" />
+      <stop offset="100%" stop-color="#C3B1F7" stop-opacity="0.72" />
+    </linearGradient>
+    <linearGradient id="cloudInnerWave" x1="0%" y1="0%" x2="100%" y2="80%">
+      <stop offset="0%" stop-color="#2E7BB8" stop-opacity="0.88" />
+      <stop offset="50%" stop-color="#56CFE1" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#80FFDB" stop-opacity="0.72" />
+    </linearGradient>
+    <linearGradient id="glassRim" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+      <stop offset="50%" stop-color="#AEE8FF" stop-opacity="0.75" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.9" />
+    </linearGradient>
+    <linearGradient id="wallBlueLeft" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8ABCE6" />
+      <stop offset="100%" stop-color="#5B9BD5" />
+    </linearGradient>
+    <linearGradient id="wallBlueRight" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8ABCE6" />
+      <stop offset="100%" stop-color="#5B9BD5" />
+    </linearGradient>
+    <linearGradient id="roofWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="60%" stop-color="#E6ECF2" />
+      <stop offset="100%" stop-color="#B8C7D9" />
+    </linearGradient>
+    <linearGradient id="roofShadow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#7A9BB8" />
+      <stop offset="100%" stop-color="#4A7094" />
+    </linearGradient>
+    <linearGradient id="pedestalTop" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DCE3EB" />
+      <stop offset="50%" stop-color="#F2F5F8" />
+      <stop offset="100%" stop-color="#DCE3EB" />
+    </linearGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="2.5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <g id="outer-black-border">
+    <g fill="#0A0A0A" stroke="#0A0A0A" stroke-width="15" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M 160,310 C 145,230 195,180 250,185 C 255,130 295,100 340,105 C 320,170 290,240 280,310 Z" />
+      <path d="M 520,180 C 600,175 665,235 650,310 L 490,310 C 500,260 515,215 520,180 Z" />
+      <path d="M 280,310 C 265,180 300,35 405,35 C 470,35 500,75 510,110 C 440,120 350,190 315,310 Z" />
+      <path d="M 315,310 C 345,175 435,95 520,105 C 585,112 615,175 600,260 C 595,280 585,300 575,310 Z" />
+      <path d="M 35,312 C 125,318 205,292 260,264 L 335,300 L 322,306 L 260,276 C 205,302 125,324 38,315 Z" />
+      <path d="M 90,320 L 260,295 L 365,330 L 365,424 L 90,424 Z" />
+      <path d="M 90,336 L 260,336 C 305,336 335,360 352,424 L 338,424 C 324,368 298,348 258,348 L 90,348 Z" />
+      <path d="M 65,382 L 265,382 C 292,382 306,396 314,424 L 301,424 C 294,401 283,392 262,392 L 65,392 Z" />
+      <path d="M 765,312 C 675,318 595,292 540,264 L 465,300 L 478,306 L 540,276 C 595,302 675,324 762,315 Z" />
+      <path d="M 710,320 L 540,295 L 435,330 L 435,424 L 710,424 Z" />
+      <path d="M 710,336 L 540,336 C 495,336 465,360 448,424 L 462,424 C 476,368 502,348 542,348 L 710,348 Z" />
+      <path d="M 735,382 L 535,382 C 508,382 494,396 486,424 L 499,424 C 506,401 517,392 538,392 L 735,392 Z" />
+      <path d="M 12,425 L 12,442 C 12,462 185,474 400,474 C 615,474 788,462 788,442 L 788,425 Z" />
+      <ellipse cx="400" cy="425" rx="388" ry="28" />
+    </g>
+  </g>
+
+  <g id="cloud-sculpture">
+    <path d="M 160,310 C 145,230 195,180 250,185 C 255,130 295,100 340,105 C 320,170 290,240 280,310 Z" fill="url(#cloudGrad1)" stroke="url(#glassRim)" stroke-width="1.8" />
+    <path d="M 520,180 C 600,175 665,235 650,310 L 490,310 C 500,260 515,215 520,180 Z" fill="url(#cloudGrad3)" stroke="url(#glassRim)" stroke-width="1.8" />
+    <path d="M 280,310 C 265,180 300,35 405,35 C 470,35 500,75 510,110 C 440,120 350,190 315,310 Z" fill="url(#cloudGrad2)" stroke="url(#glassRim)" stroke-width="2" />
+    <path d="M 315,310 C 345,175 435,95 520,105 C 585,112 615,175 600,260 C 595,280 585,300 575,310 Z" fill="url(#cloudGrad1)" stroke="url(#glassRim)" stroke-width="2" />
+    <path d="M 275,310 C 315,205 390,90 465,95 C 515,98 545,140 555,195 C 475,185 385,230 335,310 Z" fill="url(#cloudGrad2)" stroke="url(#glassRim)" stroke-width="1.6" />
+    <path d="M 305,310 C 345,220 420,135 495,140 C 545,143 585,185 605,245 C 540,225 445,245 385,310 Z" fill="url(#cloudInnerWave)" stroke="url(#glassRim)" stroke-width="1.8" />
+    <path d="M 355,310 C 395,250 465,205 535,215 C 575,220 605,250 620,295 L 400,310 Z" fill="url(#cloudInnerWave)" stroke="#8CE8FF" stroke-width="1.5" opacity="0.85" />
+    <path d="M 235,188 C 200,205 175,245 175,295" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.65" stroke-linecap="round" />
+    <path d="M 395,42 C 335,55 295,125 288,210" fill="none" stroke="#FFFFFF" stroke-width="2.2" opacity="0.7" stroke-linecap="round" />
+    <path d="M 485,146 C 425,152 365,205 330,280" fill="none" stroke="#FFFFFF" stroke-width="1.8" opacity="0.6" stroke-linecap="round" />
+  </g>
+
+  <g id="circuit-traces" filter="url(#glow)" stroke="#B5FFFF" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M 340,260 L 420,180 C 430,170 442,165 458,165 L 632,165" stroke-width="2.6" />
+    <circle cx="634" cy="165" r="5.5" fill="#D4FFFF" stroke="none" />
+    <path d="M 390,265 L 445,205 C 453,197 462,193 475,193 L 652,193" stroke-width="2.4" />
+    <circle cx="655" cy="193" r="6" fill="#D4FFFF" stroke="none" />
+    <path d="M 365,275 L 430,210 L 460,180 L 508,180" stroke-width="2.2" />
+    <circle cx="511" cy="180" r="4.5" fill="#D4FFFF" stroke="none" />
+    <path d="M 420,275 L 465,230 C 473,222 482,218 495,218 L 580,218" stroke-width="2" />
+    <circle cx="552" cy="218" r="4.5" fill="#D4FFFF" stroke="none" />
+    <line x1="371" y1="295" x2="371" y2="245" stroke-width="3.2" />
+    <circle cx="371" cy="242" r="5.5" fill="#D4FFFF" stroke="none" />
+    <circle cx="371" cy="298" r="3.5" fill="#D4FFFF" stroke="none" />
+    <line x1="130" y1="296" x2="155" y2="296" stroke="#89C4E8" stroke-width="2" filter="none" />
+  </g>
+
+  <g id="pedestal">
+    <path d="M 12,425 L 12,442 C 12,462 185,474 400,474 C 615,474 788,462 788,442 L 788,425 Z" fill="#0A0A0A" />
+    <ellipse cx="400" cy="425" rx="386" ry="26" fill="url(#pedestalTop)" stroke="#0A0A0A" stroke-width="3" />
+    <ellipse cx="400" cy="425" rx="320" ry="18" fill="#6B8299" opacity="0.22" />
+  </g>
+
+  <g id="architectural-base">
+    <path d="M 320,305 L 480,305 L 455,425 L 345,425 Z" fill="#7AB3E6" opacity="0.75" />
+    <g id="left-wing">
+      <path d="M 90,320 L 260,295 L 365,330 L 365,424 L 90,424 Z" fill="url(#wallBlueLeft)" />
+      <g stroke="#B8E8FF" stroke-width="1.2" fill="none" opacity="0.8">
+        <path d="M 125,322 L 155,322 L 170,335 L 205,335" />
+        <circle cx="207" cy="335" r="2.2" fill="#B8E8FF" />
+        <path d="M 225,312 L 255,312 L 270,326 L 300,326" />
+        <circle cx="302" cy="326" r="2.2" fill="#B8E8FF" />
+      </g>
+      <path d="M 90,336 L 260,336 C 305,336 335,360 352,424 L 338,424 C 324,368 298,348 258,348 L 90,348 Z" fill="url(#roofWhite)" stroke="#95A7BC" stroke-width="0.9" />
+      <path d="M 258,348 C 298,348 324,368 338,424 L 332,424 C 319,372 295,353 258,353 L 90,353 L 90,348 Z" fill="#4B6987" />
+      <path d="M 65,382 L 265,382 C 292,382 306,396 314,424 L 301,424 C 294,401 283,392 262,392 L 65,392 Z" fill="url(#roofWhite)" stroke="#95A7BC" stroke-width="0.9" />
+      <path d="M 262,392 C 283,392 294,401 301,424 L 296,424 C 289,405 280,396 262,396 L 90,396 L 90,392 Z" fill="#4B6987" />
+      <path d="M 38,314 C 125,326 205,305 260,278 L 325,305 C 245,326 140,336 45,320 Z" fill="url(#roofShadow)" />
+      <path d="M 35,312 C 125,318 205,292 260,264 L 335,300 L 322,306 L 260,276 C 205,302 125,324 38,315 Z" fill="url(#roofWhite)" stroke="#8FA2B8" stroke-width="1" />
+    </g>
+    <g id="right-wing">
+      <path d="M 710,320 L 540,295 L 435,330 L 435,424 L 710,424 Z" fill="url(#wallBlueRight)" />
+      <g stroke="#B8E8FF" stroke-width="1.2" fill="none" opacity="0.8">
+        <path d="M 675,322 L 645,322 L 630,335 L 595,335" />
+        <circle cx="593" cy="335" r="2.2" fill="#B8E8FF" />
+        <path d="M 575,312 L 545,312 L 530,326 L 500,326" />
+        <circle cx="498" cy="326" r="2.2" fill="#B8E8FF" />
+      </g>
+      <path d="M 710,336 L 540,336 C 495,336 465,360 448,424 L 462,424 C 476,368 502,348 542,348 L 710,348 Z" fill="url(#roofWhite)" stroke="#95A7BC" stroke-width="0.9" />
+      <path d="M 542,348 C 502,348 476,368 462,424 L 468,424 C 481,372 505,353 542,353 L 710,353 L 710,348 Z" fill="#4B6987" />
+      <path d="M 735,382 L 535,382 C 508,382 494,396 486,424 L 499,424 C 506,401 517,392 538,392 L 735,392 Z" fill="url(#roofWhite)" stroke="#95A7BC" stroke-width="0.9" />
+      <path d="M 538,392 C 517,392 506,401 499,424 L 504,424 C 511,405 520,396 538,396 L 710,396 L 710,392 Z" fill="#4B6987" />
+      <path d="M 762,314 C 675,326 595,305 540,278 L 475,305 C 555,326 660,336 755,320 Z" fill="url(#roofShadow)" />
+      <path d="M 765,312 C 675,318 595,292 540,264 L 465,300 L 478,306 L 540,276 C 595,302 675,324 762,315 Z" fill="url(#roofWhite)" stroke="#8FA2B8" stroke-width="1" />
+    </g>
+    <g id="center-spine" stroke="#8599B0" stroke-width="0.8">
+      <path d="M 322,300 C 358,325 375,365 378,424 L 386,424 C 383,362 368,322 335,298 Z" fill="url(#roofWhite)" />
+      <path d="M 342,303 C 372,328 386,368 389,424 L 396,424 C 394,365 382,325 355,305 Z" fill="url(#roofWhite)" />
+      <path d="M 397,315 L 403,315 L 403,424 L 397,424 Z" fill="#DDE6F0" />
+      <path d="M 458,303 C 428,328 414,368 411,424 L 404,424 C 406,365 418,325 445,305 Z" fill="url(#roofWhite)" />
+      <path d="M 478,300 C 442,325 425,365 422,424 L 414,424 C 417,362 432,322 465,298 Z" fill="url(#roofWhite)" />
+    </g>
+  </g>
+</svg>

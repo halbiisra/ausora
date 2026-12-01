@@ -1,0 +1,49 @@
+.login-card {
+  position: relative;
+  margin-top: 140px;
+}
+
+.tim {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  pointer-events: none;
+  overflow: hidden; /* yang turun melewati tepi kartu jadi tersembunyi */
+}
+
+.tim span {
+  position: relative;
+  display: block;
+}
+
+.tim img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.tim .melek {
+  transition: transform .35s ease;
+}
+
+.tim.tutup .melek {
+  transform: translateY(72%); /* makin besar, makin dalam ngumpetnya */
+}
+
+.tim.intip .melek {
+  transform: translateY(38%); /* naik sedikit sampai mata kelihatan */
+}
+
+/* ngumpet satu per satu */
+.tim span:nth-child(2) img { transition-delay: .08s; }
+.tim span:nth-child(3) img { transition-delay: .16s; }
+.tim span:nth-child(4) img { transition-delay: .24s; }
+
+@media (max-width: 860px) {
+  .login-card {
+    margin-top: 80px;
+  }
+}

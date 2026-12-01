@@ -1,0 +1,372 @@
+/* AUSORA — welcome.css : layar "Selamat datang" setelah login (welcome.html). Murni HTML + CSS, tanpa JavaScript.
+ * Seluruh layar adalah tautan (<a class="wl">) sehingga klik / ketuk di mana saja langsung masuk.
+ * Mobile-first: nyaman di HP (320 px), tablet, laptop, sampai layar lebar; ikut area aman (notch) dan layar pendek. */
+.welcome-body {
+  margin: 0;
+  background: var(--navy);
+}
+
+.wl {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: max(20px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(20px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  overflow: hidden;
+  isolation: isolate;
+  color: #fff;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  background:
+    radial-gradient(900px 520px at 12% -10%, rgba(255, 255, 255, .24), transparent 60%),
+    radial-gradient(700px 480px at 100% 110%, rgba(186, 205, 221, .40), transparent 60%),
+    linear-gradient(155deg, var(--navy-2), var(--navy) 62%, #2d5580);
+  background-size: 140% 140%;
+  animation: wl-bg 16s ease-in-out infinite alternate;
+}
+
+.wl:visited {
+  color: #fff;
+}
+
+.wl:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, .7);
+  outline-offset: -10px;
+}
+
+/* ---------- Latar ---------- */
+.wl-blob {
+  position: absolute;
+  z-index: -1;
+  border-radius: 50%;
+  opacity: .55;
+  background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, .6), rgba(255, 255, 255, 0) 70%);
+  animation: wl-float 14s ease-in-out infinite;
+}
+
+.wl-blob.b1 {
+  width: min(52vw, 460px);
+  aspect-ratio: 1;
+  top: -14%;
+  left: -12%;
+}
+
+.wl-blob.b2 {
+  width: min(42vw, 380px);
+  aspect-ratio: 1;
+  bottom: -12%;
+  right: -10%;
+  animation-duration: 18s;
+  animation-delay: -5s;
+}
+
+.wl-blob.b3 {
+  width: min(24vw, 220px);
+  aspect-ratio: 1;
+  top: 58%;
+  left: 6%;
+  animation-duration: 12s;
+  animation-delay: -9s;
+}
+
+/* Partikel kecil naik pelan dari bawah */
+.wl-dots {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.wl-dots i {
+  position: absolute;
+  bottom: -20px;
+  left: var(--x);
+  width: var(--s);
+  height: var(--s);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .7);
+  opacity: 0;
+  animation: wl-up var(--d) linear infinite;
+  animation-delay: var(--t);
+}
+
+.wl-dots i:nth-child(1) { --x: 8%;  --s: 8px;  --d: 11s; --t: 0s; }
+.wl-dots i:nth-child(2) { --x: 20%; --s: 12px; --d: 14s; --t: -4s; }
+.wl-dots i:nth-child(3) { --x: 34%; --s: 6px;  --d: 10s; --t: -7s; }
+.wl-dots i:nth-child(4) { --x: 48%; --s: 10px; --d: 13s; --t: -2s; }
+.wl-dots i:nth-child(5) { --x: 62%; --s: 7px;  --d: 12s; --t: -9s; }
+.wl-dots i:nth-child(6) { --x: 74%; --s: 13px; --d: 15s; --t: -5s; }
+.wl-dots i:nth-child(7) { --x: 86%; --s: 8px;  --d: 11s; --t: -1s; }
+.wl-dots i:nth-child(8) { --x: 94%; --s: 10px; --d: 13s; --t: -8s; }
+
+/* ---------- Kartu kaca ---------- */
+.wl-card {
+  width: min(660px, 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 10px;
+  padding: clamp(26px, 6vw, 52px) clamp(18px, 5vw, 48px);
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: clamp(22px, 4vw, 34px);
+  background: rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+  backdrop-filter: blur(16px) saturate(1.25);
+  box-shadow: 0 28px 70px rgba(20, 45, 80, .38), inset 0 1px 0 rgba(255, 255, 255, .35);
+  animation: wl-rise .8s cubic-bezier(.22, .8, .24, 1) both;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.wl:hover .wl-card {
+  transform: translateY(-4px) scale(1.012);
+  box-shadow: 0 34px 80px rgba(20, 45, 80, .45), inset 0 1px 0 rgba(255, 255, 255, .4);
+}
+
+.wl:active .wl-card {
+  transform: scale(.985);
+}
+
+/* Logo dengan cincin berdenyut */
+.wl-logo {
+  position: relative;
+  margin-bottom: 6px;
+  animation: wl-pop .8s .15s cubic-bezier(.22, .8, .24, 1) both;
+}
+
+.wl-logo img {
+  position: relative;
+  display: block;
+  width: clamp(76px, 22vw, 104px);
+  height: auto;
+  padding: 12px;
+  border-radius: 26px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(20, 45, 80, .38);
+  animation: wl-bob 4s ease-in-out infinite;
+}
+
+.wl-logo::before,
+.wl-logo::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border-radius: 32px;
+  border: 2px solid rgba(255, 255, 255, .6);
+  animation: wl-ring 2.8s ease-out infinite;
+}
+
+.wl-logo::after {
+  animation-delay: 1.4s;
+}
+
+/* Sapaan */
+.wl-wave {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, .2);
+  font-weight: 700;
+  font-size: .95rem;
+  animation: wl-rise .6s .25s both;
+}
+
+.wl-wave span {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: wl-wave 2.2s 1s ease-in-out infinite;
+}
+
+.wl-title {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.wl-small {
+  font-size: clamp(1.05rem, .95rem + 1vw, 1.45rem);
+  font-weight: 600;
+  color: #e7f0f8;
+  animation: wl-rise .6s .32s both;
+}
+
+/* Tulisan AUSORA berkilau */
+.wl-big {
+  font-size: clamp(2.6rem, 1.4rem + 7vw, 4.8rem);
+  font-weight: 900;
+  letter-spacing: .08em;
+  background: linear-gradient(100deg, #fff 30%, #cfe3f3 45%, #fff 55%, #fff 70%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 6px 24px rgba(20, 45, 80, .25);
+  animation: wl-rise .6s .4s both, wl-shine 4s 1.2s ease-in-out infinite;
+}
+
+.wl-sub {
+  margin: 0;
+  max-width: 34ch;
+  font-size: clamp(.95rem, .9rem + .4vw, 1.1rem);
+  color: #e1ecf5;
+  animation: wl-rise .6s .5s both;
+}
+
+.wl-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wl-chips li {
+  padding: 7px 14px;
+  border-radius: 99px;
+  border: 1px solid rgba(255, 255, 255, .28);
+  background: rgba(255, 255, 255, .14);
+  font-size: .85rem;
+  font-weight: 600;
+  animation: wl-rise .55s both;
+}
+
+.wl-chips li:nth-child(1) { animation-delay: .6s; }
+.wl-chips li:nth-child(2) { animation-delay: .7s; }
+.wl-chips li:nth-child(3) { animation-delay: .8s; }
+
+/* Ajakan klik */
+.wl-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding: 11px 24px;
+  border-radius: 99px;
+  background: #fff;
+  color: var(--navy);
+  font-weight: 800;
+  font-size: 1rem;
+  box-shadow: 0 10px 26px rgba(20, 45, 80, .32);
+  animation: wl-rise .6s .9s both, wl-nudge 1.9s 1.6s ease-in-out infinite;
+}
+
+.wl-hint span {
+  display: inline-block;
+  transition: transform .2s;
+}
+
+.wl:hover .wl-hint span {
+  transform: translateX(5px);
+}
+
+/* ---------- Animasi ---------- */
+@keyframes wl-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes wl-pop {
+  from { opacity: 0; transform: scale(.7); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes wl-ring {
+  0%   { opacity: .8; transform: scale(.92); }
+  100% { opacity: 0;  transform: scale(1.5); }
+}
+
+@keyframes wl-bob {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+@keyframes wl-float {
+  0%, 100% { transform: translate(0, 0); }
+  50%      { transform: translate(20px, -24px); }
+}
+
+@keyframes wl-up {
+  0%   { opacity: 0;  transform: translateY(0); }
+  15%  { opacity: .8; }
+  100% { opacity: 0;  transform: translateY(-110vh); }
+}
+
+@keyframes wl-bg {
+  from { background-position: 0% 0%; }
+  to   { background-position: 100% 100%; }
+}
+
+@keyframes wl-shine {
+  0%, 20%  { background-position: 120% 0; }
+  60%, 100% { background-position: -20% 0; }
+}
+
+@keyframes wl-wave {
+  0%, 60%, 100% { transform: rotate(0); }
+  10%, 30%      { transform: rotate(16deg); }
+  20%, 40%      { transform: rotate(-10deg); }
+  50%           { transform: rotate(8deg); }
+}
+
+@keyframes wl-nudge {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+/* ---------- Responsif ---------- */
+/* Layar pendek (HP landscape): rapatkan agar tidak banyak scroll */
+@media (max-height: 560px) {
+  .wl {
+    place-items: start center;
+  }
+
+  .wl-card {
+    gap: 6px;
+    padding-block: 18px;
+  }
+
+  .wl-logo,
+  .wl-chips {
+    display: none;
+  }
+
+  .wl-hint {
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 380px) {
+  .wl-chips li {
+    font-size: .8rem;
+    padding: 6px 12px;
+  }
+
+  .wl-hint {
+    padding: 10px 18px;
+    font-size: .92rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wl,
+  .wl *,
+  .wl::before,
+  .wl::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .wl-dots,
+  .wl-logo::before,
+  .wl-logo::after {
+    display: none;
+  }
+}
